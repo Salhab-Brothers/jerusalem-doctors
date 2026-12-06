@@ -306,7 +306,7 @@ export function LicenseCheckPanel({
                         setNumber(c.licenseNumber);
                         search(c.licenseNumber, true);
                       }}
-                      className="rounded-md border border-line bg-background px-2 py-1 text-xs hover:bg-foreground/5 disabled:opacity-50"
+                      className="rounded-md border border-line bg-background px-3 py-1.5 text-sm hover:bg-foreground/5 disabled:opacity-50 pointer-coarse:min-h-11"
                     >
                       فحص هذا الرقم
                     </button>

@@ -60,7 +60,7 @@ export function ContactButtons({ doctor, compact = false }: { doctor: ContactDoc
             onClick={() => track(doctor.id, "whatsapp")}
             target="_blank"
             rel="noopener noreferrer"
-            className={`inline-flex items-center justify-center rounded-md bg-[#1fa855] font-medium text-white hover:opacity-90 ${size} ${tel ? "" : "col-span-2"}`}
+            className={`inline-flex items-center justify-center rounded-md bg-[#075e54] font-medium text-white hover:opacity-90 ${size} ${tel ? "" : "col-span-2"}`}
           >
             واتساب
           </a>

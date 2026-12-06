@@ -66,6 +66,10 @@ const EXPECTED: RegExp[] = [
   /^console\.error Failed to load resource: net::ERR_FAILED \[\/api\/login\/start\]/,
   /^(http 400 POST |console\.error Failed to load resource: .* status of 400 .*\[)\/api\/login\/verify/,
   /^console\.error TypeError: (Failed to fetch|Load failed)/,
+  /^console\.error Failed to load resource: .* status of 502 .*\[\/api\/login\/verify\]/,
+  /^console\.error Failed to load resource: net::ERR_FAILED \[\/api\/admin\/settings\]/,
+  /^console\.error Failed to load resource: .* status of 502 .*\[\/api\/signup\/check-license\]/,
+  /^console\.error Failed to load resource: net::ERR_FAILED \[\/api\/signup\/start\]/,
   // Next aborts in-flight prefetches when a test navigates on.
   /^requestfailed GET \S+[?&]_rsc=\S+ net::ERR_ABORTED/,
   // The same abort as WebKit (the phone project) reports it: a page error, not a failed request.

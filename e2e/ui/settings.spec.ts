@@ -27,6 +27,16 @@ test.afterEach(closeAll);
 test.describe("as an admin", () => {
   test.use({ storageState: stateFile("admin") });
 
+  test("a switch that cannot be saved over a lost connection says so, and stays closed", async ({ page }) => {
+    await closeAll();
+    await page.route("**/api/admin/settings", (r) => r.abort());
+    await page.goto("/admin/settings");
+    await page.getByRole("switch", { name: "البحث قبل قبول الحساب" }).click();
+    await page.getByRole("button", { name: "نعم، افتحه" }).click();
+    await expect(page.getByRole("alert").filter({ hasText: /\S/ })).toHaveText("تعذّر الاتصال. تحقّق من الشبكة وحاول مجددًا.");
+    await expect(page.getByRole("switch", { name: "البحث قبل قبول الحساب" })).toHaveAttribute("aria-checked", "false");
+  });
+
   test("both switches start closed, each says what it gives up, and opening one asks first", async ({ page }) => {
     await closeAll();
     await page.goto("/admin/settings");

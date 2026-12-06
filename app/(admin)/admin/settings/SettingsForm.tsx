@@ -5,7 +5,7 @@
 // protection. The server writes the change to the activity log either way.
 
 import { useState } from "react";
-import { apiErrorMessage } from "@/lib/client/apiError";
+import { apiErrorMessage, NETWORK_ERROR } from "@/lib/client/apiError";
 import { SETTING_KEYS, type SettingKey, type SiteSettings } from "@/lib/siteSettings";
 import type { SettingText } from "@/lib/siteSettingsText";
 
@@ -72,7 +72,7 @@ export function SettingsForm({ initial, text }: { initial: SiteSettings; text: R
         message: enabled ? "فُتح المفتاح. أُبلغ بقية المشرفين وسُجّل ذلك باسمك." : "أُعيد إغلاق المفتاح.",
       });
     } catch {
-      setNotice({ key, ok: false, message: apiErrorMessage(undefined) });
+      setNotice({ key, ok: false, message: NETWORK_ERROR });
     } finally {
       setBusy(null);
     }

@@ -16,6 +16,8 @@ const memory = new Map<string, string>();
 
 export const SS_PHONE = "verify:phone";
 export const SS_SESSION = "verify:signup_session";
+/** The page a visitor was sent to the login from, to go back to after the code (already checked by safeNext). */
+export const SS_NEXT = "verify:next";
 
 export function setHandoff(key: string, value: string): void {
   memory.set(key, value);
