@@ -8,6 +8,7 @@
 // keeps only what is genuinely its own (who may call it, and the identity
 // fields only an admin may touch).
 
+import { personName } from "@/lib/personName";
 import { z } from "zod";
 import { cleanEmail } from "@/lib/normalize/email";
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -18,8 +19,8 @@ import { normalizeArabic } from "@/lib/normalize/arabic";
 import { WorkplaceInputSchema } from "@/lib/workplace";
 
 export const ProfileFieldsSchema = z.object({
-  arabic_first_name: z.string().trim().min(2).max(80).optional(),
-  arabic_family_name: z.string().trim().min(2).max(80).optional(),
+  arabic_first_name: personName(2).optional(),
+  arabic_family_name: personName(2).optional(),
   email: z.string().transform(cleanEmail).pipe(z.email().max(254)).optional(),
   subspecialty: z.string().trim().max(120).nullable().optional(),
   bio: z.string().trim().max(500).nullable().optional(),
@@ -50,8 +51,8 @@ export type ProfileFields = z.infer<typeof ProfileFieldsSchema>;
  *  themselves. The phone arrives raw and is normalized by the route, which
  *  also has to move the login that hangs off it. */
 export const AdminProfileFieldsSchema = ProfileFieldsSchema.extend({
-  hebrew_first_name: z.string().trim().max(80).nullable().optional(),
-  hebrew_family_name: z.string().trim().max(80).nullable().optional(),
+  hebrew_first_name: personName(0).nullable().optional(),
+  hebrew_family_name: personName(0).nullable().optional(),
   phone: z.string().trim().min(1).max(30).optional(),
   is_phone_verified: z.boolean().optional(),
   /** A second submit, acknowledging a number that cannot receive an OTP. */

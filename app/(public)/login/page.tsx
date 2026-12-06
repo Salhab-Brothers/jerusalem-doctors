@@ -13,9 +13,10 @@ const STATUS_NOTICE: Record<string, string> = {
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ status?: string }>;
+  searchParams: Promise<{ status?: string; next?: string }>;
 }) {
-  const notice = STATUS_NOTICE[(await searchParams).status ?? ""];
+  const { status, next } = await searchParams;
+  const notice = STATUS_NOTICE[status ?? ""];
   return (
     <main className="mx-auto max-w-md px-6 py-16">
       <h1 className="mb-2 text-2xl font-bold">تسجيل الدخول</h1>
@@ -30,6 +31,12 @@ export default async function LoginPage({
       {notice && (
         <p role="status" className="mb-4 rounded border border-warn-line bg-warn-bg p-4 text-sm">
           {notice}
+        </p>
+      )}
+      {/* Sent here from another page (a link, or a session that ran out): say why. */}
+      {!notice && next && (
+        <p role="status" className="mb-4 rounded border border-info-line bg-info-bg p-4 text-sm text-info">
+          هذه الصفحة تحتاج إلى تسجيل الدخول. أدخل رقم هاتفك للمتابعة.
         </p>
       )}
       <LoginForm />

@@ -68,7 +68,7 @@ export function DoctorListRow({
             type="button"
             onClick={onOpen}
             aria-expanded={open}
-            className="truncate text-start font-medium underline-offset-4 hover:underline"
+            className="block max-w-full truncate text-start font-medium underline-offset-4 hover:underline"
           >
             {staff ? name : `د. ${name}`}
           </button>
