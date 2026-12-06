@@ -20,7 +20,7 @@ export function SiteFooter() {
         </nav>
         <p className="text-xs">
           تطوير{" "}
-          <a href={DEVELOPER_URL} dir="ltr" target="_blank" rel="noopener noreferrer" className="hover:text-foreground hover:underline">
+          <a href={DEVELOPER_URL} dir="ltr" target="_blank" rel="noopener noreferrer" className="inline-flex items-center hover:text-foreground hover:underline pointer-coarse:min-h-11">
             SalhabBrothers
           </a>
         </p>

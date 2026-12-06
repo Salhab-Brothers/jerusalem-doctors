@@ -16,7 +16,7 @@ export function SupportContact({ message }: { message?: string | undefined } = {
         href={`https://wa.me/${SUPPORT_NUMBER}${message ? `?text=${encodeURIComponent(message)}` : ""}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="font-medium text-[#25d366] hover:underline"
+        className="inline-block py-1.5 font-medium text-foreground underline underline-offset-2 hover:no-underline"
       >
         راسلنا عبر واتساب
       </a>

@@ -347,6 +347,7 @@ export function SignupForm({
         <Field
           label="اكتب ما تريد زملاءك أن يعرفوه عنك: خبرة، اهتمامات مهنية، أو أي شيء آخر"
           htmlFor="bio"
+          hint="مثلاً: خبرة عملية واسعة في هذا المجال رغم عدم الحصول على شهادة تخصص رسمية بعد"
         >
           <textarea
             id="bio"
@@ -355,7 +356,6 @@ export function SignupForm({
             maxLength={500}
             value={form.bio}
             onChange={(e) => update("bio", e.target.value)}
-            placeholder="مثلاً: خبرة عملية واسعة في هذا المجال رغم عدم الحصول على شهادة تخصص رسمية بعد"
           />
         </Field>
       </Section>

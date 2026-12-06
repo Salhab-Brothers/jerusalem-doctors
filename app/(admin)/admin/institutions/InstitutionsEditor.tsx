@@ -172,7 +172,7 @@ export function InstitutionsEditor({
             ))}
           </select>
         </div>
-        <textarea id="new-aliases" className="input min-h-16" placeholder="طرق كتابة أخرى، مفصولة بفاصلة"
+        <textarea id="new-aliases" aria-label="طرق كتابة أخرى" className="input min-h-16" placeholder="طرق كتابة أخرى، مفصولة بفاصلة"
           value={draft.aliases} onChange={(e) => setDraft({ ...draft, aliases: e.target.value })} />
         <button type="button" disabled={pending || draft.name_ar.trim().length < 2} onClick={add}
           className="self-start rounded-md bg-primary px-4 py-2 text-primary-fg disabled:opacity-50">

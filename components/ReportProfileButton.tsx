@@ -44,13 +44,16 @@ export function ReportProfileButton({ doctorId, name }: { doctorId: string; name
       <label htmlFor={`report-${doctorId}`} className="font-medium">
         ما المشكلة في ملف د. {name}؟
       </label>
+      <p id={`report-${doctorId}-hint`} className="-mt-1 text-muted">
+        مثلًا: هذا ليس الطبيب الحقيقي، أو رقم الترخيص رقمي أنا.
+      </p>
       <textarea
         id={`report-${doctorId}`}
         rows={3}
         maxLength={1000}
         value={details}
         onChange={(e) => setDetails(e.target.value)}
-        placeholder="مثلًا: هذا ليس الطبيب الحقيقي، أو رقم الترخيص رقمي أنا."
+        aria-describedby={`report-${doctorId}-hint`}
         className="rounded-md border border-line bg-background px-3 py-2 text-base"
       />
       {state === "error" && (

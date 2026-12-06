@@ -20,7 +20,7 @@ export function HelpSection() {
           href={WHATSAPP_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex flex-1 items-center justify-center gap-2 rounded-md bg-[#25d366] px-4 py-2.5 text-center font-medium text-white hover:opacity-90"
+          className="flex flex-1 items-center justify-center gap-2 rounded-md bg-[#075e54] px-4 py-2.5 text-center font-medium text-white hover:opacity-90"
         >
           <WhatsAppIcon />
           مراسلة المطوّر عبر واتساب
