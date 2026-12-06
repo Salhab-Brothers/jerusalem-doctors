@@ -1,5 +1,6 @@
 import { PushSwitch } from "@/app/(admin)/PushSwitch";
 import { NavTabs } from "@/components/NavTabs";
+import { SkipLink } from "@/components/SkipLink";
 import { ALERT_NOUN, countOf } from "@/lib/arabicCount";
 import { requireAdmin } from "@/lib/auth/session";
 import { createSupabaseServiceClient } from "@/lib/supabase/service";
@@ -18,6 +19,7 @@ export default async function AdminLayout({
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
+      <SkipLink target="admin-content" onlyOn="/admin" />
       <div className="mb-6 border-b border-line">
         <NavTabs
           label="أقسام الإدارة"

@@ -136,4 +136,18 @@ test.describe("an admin", () => {
     });
     expect(faded, "the count is faded with opacity").toBe(false);
   });
+
+  // A trial on one page: the tabs above the doctors list are walked through on every visit without it.
+  test("the doctors list has a skip link that jumps past the tabs; other admin pages do not", async ({ page }) => {
+    await page.goto("/admin");
+    const skip = page.getByRole("link", { name: "تخطَّ إلى المحتوى" });
+    await expect(skip).toBeAttached();
+    for (let i = 0; i < 6 && !(await skip.evaluate((el) => el === document.activeElement)); i++) await page.keyboard.press("Tab");
+    await expect(skip).toBeFocused();
+    await expect(skip).toBeInViewport();
+    await page.keyboard.press("Enter");
+    await expect(page.locator("#admin-content")).toBeFocused();
+    await page.goto("/admin/settings");
+    await expect(page.getByRole("link", { name: "تخطَّ إلى المحتوى" })).toHaveCount(0);
+  });
 });

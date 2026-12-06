@@ -224,7 +224,7 @@ export default async function AdminDoctorsPage({
   const position = at >= 0 ? { n: from + at + 1, of: total } : undefined;
 
   return (
-    <main className="flex flex-col gap-6">
+    <main id="admin-content" tabIndex={-1} className="flex flex-col gap-6 focus:outline-none">
       <header className="flex flex-col gap-1">
         <h1 className="text-2xl font-bold">الأطباء</h1>
         <p className="text-sm text-muted">
