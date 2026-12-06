@@ -148,11 +148,11 @@ export function WorkplacesSummary({ workplaces }: { workplaces: WorkplaceEntry[]
       {named.map((w, i) => (
         <li key={i} className="flex flex-wrap items-center gap-2">
           {w.is_primary && (
-            <span className="rounded-full border border-foreground/20 bg-foreground/5 px-2 py-0.5 text-xs">
+            <span className="rounded-full border border-foreground/20 bg-foreground/5 px-2 py-0.5 text-sm">
               رئيسي
             </span>
           )}
-          <span className="rounded-full border border-foreground/15 px-2 py-0.5 text-xs text-foreground/65">
+          <span className="rounded-full border border-foreground/15 px-2 py-0.5 text-sm text-foreground/65">
             {WORKPLACE_TYPE_LABEL[w.workplace_type]}
           </span>
           <span>{w.name}</span>

@@ -309,8 +309,8 @@ function InstitutionRow({
           <span className="w-full text-xs text-muted">تُكتب أيضًا: {institution.aliases.join("، ")}</span>
         )}
         <span className="ms-auto flex gap-2">
-          <button type="button" className="underline" onClick={() => setEditing(true)}>تعديل</button>
-          <button type="button" className="text-danger underline" disabled={disabled} onClick={onDelete}>حذف</button>
+          <button type="button" className="underline" aria-label={`تعديل ${institution.name_ar}`} onClick={() => setEditing(true)}>تعديل</button>
+          <button type="button" className="text-danger underline" aria-label={`حذف ${institution.name_ar}`} disabled={disabled} onClick={onDelete}>حذف</button>
         </span>
       </li>
     );

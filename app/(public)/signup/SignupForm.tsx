@@ -475,7 +475,7 @@ function StepProgress({ step }: { step: number }) {
         {SIGNUP_STEPS.map((name, i) => (
           <li key={name} aria-current={i === step ? "step" : undefined} className="flex flex-col gap-1.5">
             <span className={"h-1.5 rounded-full " + (i <= step ? "bg-primary" : "bg-line")} />
-            <span className={"text-xs " + (i === step ? "font-semibold text-foreground" : "text-muted")}>{name}</span>
+            <span className={"text-sm " + (i === step ? "font-semibold text-foreground" : "text-muted")}>{name}</span>
           </li>
         ))}
       </ol>

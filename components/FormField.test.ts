@@ -4,7 +4,7 @@
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { Field } from "@/components/FormField";
+import { Field, OPTION_CARD_DISABLED } from "@/components/FormField";
 
 const html = (props: Record<string, unknown>, child: React.ReactNode) =>
   renderToStaticMarkup(h(Field, { label: "الاسم", ...props } as never, child));
@@ -60,5 +60,12 @@ describe("Field around a custom control", () => {
     const labelledBy = attr(out, "aria-labelledby");
     expect(out).toContain(`id="${labelledBy}"`);
     expect(attr(out, "aria-describedby")).toBeTruthy();
+  });
+});
+
+describe("a disabled option card", () => {
+  it("is tinted and muted, never faded with opacity (that would fade the reason too)", () => {
+    expect(OPTION_CARD_DISABLED).not.toMatch(/opacity/);
+    expect(OPTION_CARD_DISABLED).toContain("text-muted");
   });
 });

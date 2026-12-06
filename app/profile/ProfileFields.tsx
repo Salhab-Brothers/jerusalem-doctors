@@ -22,11 +22,13 @@ export function Section({
   );
 }
 
-export function EditButton({ onClick }: { onClick: () => void }) {
+/** `what` is the section it opens, so a screen reader can tell the three apart. */
+export function EditButton({ onClick, what }: { onClick: () => void; what: string }) {
   return (
     <button
       type="button"
       onClick={onClick}
+      aria-label={`تعديل ${what}`}
       className="rounded-md border border-foreground/20 px-3 py-1 text-sm hover:bg-foreground/5 pointer-coarse:min-h-11"
     >
       تعديل

@@ -16,14 +16,14 @@ export function ReportProfileButton({ doctorId, name }: { doctorId: string; name
   if (viewer?.id === doctorId) return null;
   if (state === "sent") {
     return (
-      <p role="status" className="text-xs text-muted">
+      <p role="status" className="text-sm text-muted">
         وصل بلاغك إلى الإدارة. شكرًا.
       </p>
     );
   }
   if (!open) {
     return (
-      <button type="button" onClick={() => setOpen(true)} className="inline-flex items-center self-start text-xs text-muted underline hover:text-foreground pointer-coarse:min-h-11">
+      <button type="button" onClick={() => setOpen(true)} aria-label={`أبلغ عن هذا الملف، د. ${name}`} className="inline-flex items-center self-start text-sm text-muted underline hover:text-foreground pointer-coarse:min-h-11">
         أبلغ عن هذا الملف
       </button>
     );

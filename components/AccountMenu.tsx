@@ -82,7 +82,7 @@ export function AccountMenu({
         {isAdmin && pending > 0 && (
           <span
             aria-hidden="true"
-            className="absolute -end-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-warn-solid px-1 text-[10px] font-semibold text-white"
+            className="absolute -end-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-warn px-1 text-[10px] font-semibold text-primary-fg"
           >
             {pending}
           </span>
@@ -101,7 +101,7 @@ export function AccountMenu({
             <Link role="menuitem" href="/admin" onClick={() => setOpen(false)} className={item}>
               الإدارة
               {pending > 0 && (
-                <span className="ms-1.5 text-xs text-warn">({pending})</span>
+                <span className="ms-1.5 text-sm text-warn">({pending})</span>
               )}
             </Link>
           )}

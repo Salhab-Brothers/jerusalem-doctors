@@ -239,7 +239,7 @@ export function DashboardSearch({
                 >
                   {s.name_ar}
                   {domainCounts[s.id] ? (
-                    <span className="text-xs text-muted">{domainCounts[s.id]}</span>
+                    <span className="text-sm text-muted">{domainCounts[s.id]}</span>
                   ) : null}
                 </button>
               </li>
@@ -307,7 +307,12 @@ function ResultsRegion({
         )}
         {featured.doctor && (
           <FeaturedSection title="طبيب نفتخر به">
-            <DoctorCard doctor={featured.doctor} />
+            {/* The same columns as the cards below, so it is not a lone card twice their width. */}
+            <ul className={CARD_COLUMNS}>
+              <li className={CARD_COLUMN_ITEM}>
+                <DoctorCard doctor={featured.doctor} />
+              </li>
+            </ul>
           </FeaturedSection>
         )}
         {featured.graduates.length > 0 && (

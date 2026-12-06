@@ -87,7 +87,7 @@ export function MfaSection() {
             <p className="text-sm text-foreground/75">امسح الرمز بتطبيق المصادقة، ثم اكتب الرمز المكوّن من 6 أرقام الذي يعرضه.</p>
             {/* eslint-disable-next-line @next/next/no-img-element -- a data: URI from Supabase */}
             <img src={step.qr} alt="رمز QR لتطبيق المصادقة" width={176} height={176} className="self-center rounded border border-line bg-white p-2" />
-            <p className="text-xs text-muted">
+            <p className="text-sm text-muted">
               أو أدخل المفتاح يدويًا: <span dir="ltr" className="select-all font-mono">{step.secret}</span>
             </p>
             <label htmlFor="mfa-code" className="text-sm font-medium">الرمز</label>
