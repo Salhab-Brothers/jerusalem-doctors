@@ -1,17 +1,21 @@
 import { expect, test } from "../fixtures";
 import { stateFile } from "../helpers";
 test.use({ storageState: stateFile("doctor") });
-test("dump the dashboard's search inputs after load @phone", async ({ page }) => {
+test("dump the dashboard's search inputs after a second visit @phone", async ({ page }) => {
+  await page.goto("/dashboard");
+  const searched = page.waitForResponse((r) => r.url().includes("/api/search") && r.ok());
+  await page.getByPlaceholder("ابحث عن طبيب أو تخصص").fill("ا");
+  await searched;
   await page.goto("/dashboard");
   const dump = async () =>
     page.evaluate(() => ({
-      inputs: Array.from(document.querySelectorAll("input[type=search]")).map((el) => {
+      url: location.href,
+      mains: Array.from(document.querySelectorAll("main")).map((m) => {
         const chain: string[] = [];
-        for (let p: Element | null = el; p && chain.length < 9; p = p.parentElement) chain.push(`${p.tagName.toLowerCase()}${p.id ? "#" + p.id : ""}${p.hasAttribute("hidden") ? "[hidden]" : ""}`);
-        return chain.join("<");
+        for (let p: Element | null = m; p && chain.length < 6; p = p.parentElement) chain.push(`${p.tagName.toLowerCase()}${p.id ? "#" + p.id : ""}${p.hasAttribute("hidden") ? "[hidden]" : ""}${p.hasAttribute("aria-busy") ? "[busy]" : ""}`);
+        return chain.join("<") + ` inputs=${m.querySelectorAll("input[type=search]").length}`;
       }),
-      templates: document.querySelectorAll('[id^="S:"]').length,
-      boundaries: document.querySelectorAll("[aria-busy]").length,
+      templates: Array.from(document.querySelectorAll('[id^="S:"]')).map((e) => e.id),
       ready: document.readyState,
     }));
   const out: unknown[] = [await dump()];
@@ -19,5 +23,5 @@ test("dump the dashboard's search inputs after load @phone", async ({ page }) =>
     await page.waitForTimeout(ms);
     out.push(await dump());
   }
-  expect(JSON.stringify(out, null, 1)).toBe("DUMP");
+  expect(JSON.stringify(out)).toBe("DUMP");
 });
