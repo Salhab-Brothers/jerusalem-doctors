@@ -15,10 +15,11 @@ export const OPTION_CARD =
 /** The radio or checkbox inside an OPTION_CARD. */
 export const OPTION_INPUT = "mt-0.5 h-5 w-5 shrink-0 accent-foreground";
 
-/** An OPTION_CARD that can't be picked with the current answers: greyed,
- *  with the reason under it (OptionDisabledReason). */
+/** An OPTION_CARD that can't be picked with the current answers: greyed with
+ *  a tint and muted text (not opacity, which would also fade the reason under
+ *  it, the one line the person needs to read: OptionDisabledReason). */
 export const OPTION_CARD_DISABLED =
-  "flex cursor-not-allowed items-start gap-3 rounded-lg border border-dashed border-line bg-surface p-3 opacity-60";
+  "flex cursor-not-allowed items-start gap-3 rounded-lg border border-dashed border-line bg-foreground/5 p-3 text-muted";
 
 /** Why an option is greyed out, in the warning colour, under its text. */
 export function OptionDisabledReason({ reason }: { reason: string }) {

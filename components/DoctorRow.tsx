@@ -38,33 +38,33 @@ export function DoctorRow({ doctor }: { doctor: SearchHit }) {
             {chips.map((s) => (
               <li
                 key={s}
-                className="rounded-full border border-foreground/15 bg-foreground/5 px-2 py-0.5 text-xs"
+                className="rounded-full border border-foreground/15 bg-foreground/5 px-2 py-0.5 text-sm"
               >
                 {s}
               </li>
             ))}
             {doctor.subspecialty && (
-              <li className="rounded-full border border-warn-line bg-warn-bg px-2 py-0.5 text-xs text-warn">
+              <li className="rounded-full border border-warn-line bg-warn-bg px-2 py-0.5 text-sm text-warn">
                 {doctor.subspecialty}
               </li>
             )}
             {cardServices(doctor).map((s) => (
-              <li key={s} className="rounded-full border border-line px-2 py-0.5 text-xs">
+              <li key={s} className="rounded-full border border-line px-2 py-0.5 text-sm">
                 {s}
               </li>
             ))}
             {doctor.career_stage && (
-              <li className="rounded-full border border-info-line bg-info-bg px-2 py-0.5 text-xs text-info">
+              <li className="rounded-full border border-info-line bg-info-bg px-2 py-0.5 text-sm text-info">
                 {careerStageBadge(doctor.career_stage, doctor.residency_start_year)}
               </li>
             )}
             {doctor.seeking_work && (
-              <li className="rounded-full border border-success-line bg-success-bg px-2 py-0.5 text-xs text-success">
+              <li className="rounded-full border border-success-line bg-success-bg px-2 py-0.5 text-sm text-success">
                 {SEEKING_WORK_LABEL}
               </li>
             )}
             {doctor.retired && (
-              <li className="rounded-full border border-foreground/20 bg-foreground/5 px-2 py-0.5 text-xs text-muted">
+              <li className="rounded-full border border-foreground/20 bg-foreground/5 px-2 py-0.5 text-sm text-muted">
                 {RETIRED_LABEL}
               </li>
             )}

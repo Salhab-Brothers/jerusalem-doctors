@@ -83,7 +83,7 @@ export function InstallInvite() {
       <button
         type="button"
         onClick={later}
-        aria-label="إغلاق"
+        aria-label="إغلاق الدعوة"
         className="absolute end-1 top-1 flex h-8 w-8 items-center justify-center rounded-full hover:bg-foreground/10 pointer-coarse:h-11 pointer-coarse:w-11"
       >
         ✕

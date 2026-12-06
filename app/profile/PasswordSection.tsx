@@ -43,7 +43,7 @@ function Field({ id, label, value, onChange, autoComplete, hint }: {
         onChange={(e) => onChange(e.target.value)}
       />
       {hint && (
-        <p id={`${id}-hint`} className="mt-1 text-xs text-muted">
+        <p id={`${id}-hint`} className="mt-1 text-sm text-muted">
           {hint}
         </p>
       )}

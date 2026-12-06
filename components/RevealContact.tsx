@@ -54,6 +54,7 @@ export function RevealContact({ doctor, compact = false }: { doctor: Doctor; com
         <button
           type="button"
           disabled={state.kind === "loading"}
+          aria-label={state.kind === "loading" ? undefined : `إظهار الهاتف والبريد، د. ${doctor.arabic_first_name} ${doctor.arabic_family_name}`}
           onClick={() => {
             setState({ kind: "loading" });
             void revealContact(doctor.id).then(setState);

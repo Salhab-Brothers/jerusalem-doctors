@@ -11,6 +11,10 @@ const base = { id: "d1", arabic_first_name: "أحمد", arabic_family_name: "ا�
 const html = (doctor: Parameters<typeof RevealContact>[0]["doctor"]) => renderToStaticMarkup(createElement(RevealContact, { doctor }));
 
 describe("RevealContact", () => {
+  it("names the doctor in the button, so a list of them is not a list of identical buttons", () => {
+    expect(html(base)).toContain('aria-label="إظهار الهاتف والبريد، د. أحمد الخطيب"');
+  });
+
   it("offers the tap, and no number, for a card that came without one", () => {
     const out = html(base);
     expect(out).toContain("إظهار الهاتف والبريد");

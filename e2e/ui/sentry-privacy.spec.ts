@@ -25,7 +25,7 @@ test("nothing personal reaches Sentry, even a clicked element's name", async ({ 
     b.textContent = "probe";
     document.body.append(b);
   });
-  await page.getByRole("button", { name: "ليلى الخطيب" }).click();
+  await page.getByRole("button", { name: "ليلى الخطيب", exact: true }).click();
   await page.evaluate(() => {
     setTimeout(() => {
       throw new Error("sentry privacy probe");

@@ -115,7 +115,7 @@ export function DoctorPanel({
             id="doctor-panel-title"
             ref={heading}
             tabIndex={-1}
-            className="truncate text-lg font-semibold outline-none"
+            className="line-clamp-2 min-w-0 break-words text-lg font-semibold outline-none"
           >
             {title}
           </h2>

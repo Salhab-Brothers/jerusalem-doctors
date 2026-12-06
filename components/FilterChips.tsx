@@ -142,7 +142,7 @@ export function MenuList({ label, children }: { label: string; children: React.R
 /** A heading inside a list (a kind of workplace), not itself a choice. */
 export function MenuGroup({ title }: { title: string }) {
   return (
-    <li role="presentation" className="px-3 pb-1 pt-3 text-xs font-semibold text-muted">
+    <li role="presentation" className="px-3 pb-1 pt-3 text-sm font-semibold text-muted">
       {title}
     </li>
   );
@@ -186,7 +186,7 @@ export function MenuOption({
       }
     >
       {nested ? <span className="block border-s-2 border-line ps-3">{label}</span> : <span>{label}</span>}
-      {hint !== undefined && <span className="text-xs text-muted tabular-nums">{hint}</span>}
+      {hint !== undefined && <span className="text-sm text-muted tabular-nums">{hint}</span>}
     </li>
   );
 }

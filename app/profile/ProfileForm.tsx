@@ -234,7 +234,7 @@ export function ProfileForm({
         title="المرحلة المهنية"
         action={
           editingStage ? null : (
-            <EditButton onClick={() => setEditingStage(true)} />
+            <EditButton onClick={() => setEditingStage(true)} what="المرحلة المهنية" />
           )
         }
       >
@@ -284,7 +284,7 @@ export function ProfileForm({
         title="التخصص"
         action={
           editingSpecialties ? null : (
-            <EditButton onClick={() => setEditingSpecialties(true)} />
+            <EditButton onClick={() => setEditingSpecialties(true)} what="التخصص" />
           )
         }
       >
@@ -351,7 +351,7 @@ export function ProfileForm({
         title="مكان العمل"
         action={
           editingWorkplaces ? null : (
-            <EditButton onClick={() => setEditingWorkplaces(true)} />
+            <EditButton onClick={() => setEditingWorkplaces(true)} what="مكان العمل" />
           )
         }
       >

@@ -80,7 +80,7 @@ export function WaitingPanel({ firstName }: { firstName: string }) {
                 {step.state !== "now" && <span className="sr-only">{step.state === "done" ? "تمّ: " : "لاحقًا: "}</span>}
                 {step.title}
                 {step.state === "now" && (
-                  <span className="ms-2 rounded-full border border-warn-line bg-warn-bg px-2 py-0.5 text-xs font-medium text-warn">الآن</span>
+                  <span className="ms-2 rounded-full border border-warn-line bg-warn-bg px-2 py-0.5 text-sm font-medium text-warn">الآن</span>
                 )}
               </p>
               <p className="mt-0.5 text-sm text-muted">{step.text}</p>
