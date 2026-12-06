@@ -46,7 +46,7 @@ export function ProfileReminder({ gaps }: { gaps: string[] }) {
       <button
         type="button"
         onClick={close}
-        aria-label="إغلاق"
+        aria-label="إغلاق تذكير إكمال الملف"
         className="absolute end-1 top-1 flex h-8 w-8 items-center justify-center rounded-full hover:bg-foreground/10 pointer-coarse:h-11 pointer-coarse:w-11"
       >
         ✕
