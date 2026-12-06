@@ -6,6 +6,7 @@
 // POSTs its Send SMS Hook to /api/auth/hooks/send-otp, which sends it over
 // SMS via the SMS4FREE API.
 
+import { personName } from "@/lib/personName";
 import { CertificatesSchema, certificatesNormalized } from "@/lib/certificates";
 import { z } from "zod";
 import { raiseAlert } from "@/lib/alerts";
@@ -53,12 +54,12 @@ const Body = z
     //, enforced below.
     secondary_license_region: z.enum(["IL", "PS"]).optional().nullable(),
     secondary_license_number: z.string().trim().max(20).optional().nullable(),
-    arabic_first_name: z.string().trim().min(2).max(80),
-    arabic_family_name: z.string().trim().min(2).max(80),
+    arabic_first_name: personName(2),
+    arabic_family_name: personName(2),
     // Only meaningful when either license is IL, used solely to cross-check
     // the Israeli MoH registry. PS doctors have no registry to match against.
-    hebrew_first_name: z.string().trim().max(80).optional().nullable(),
-    hebrew_family_name: z.string().trim().max(80).optional().nullable(),
+    hebrew_first_name: personName(0).optional().nullable(),
+    hebrew_family_name: personName(0).optional().nullable(),
     specialty_ids: z.array(z.uuid()).min(1).max(5),
     // Self-declared (see lib/careerStage.ts). null == طب عام. Deliberately
     // no cross-field rules, which stage may pair with which workplace type

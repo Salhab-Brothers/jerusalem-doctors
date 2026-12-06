@@ -28,7 +28,7 @@ export function DoctorRow({ doctor }: { doctor: SearchHit }) {
       />
 
       <div className="min-w-0 flex-1 space-y-1.5">
-        <h3 className="text-lg font-bold leading-tight">{name}</h3>
+        <h3 className="break-words text-lg font-bold leading-tight">{name}</h3>
 
         {(chips.length > 0 || doctor.seeking_work ||
           doctor.retired ||

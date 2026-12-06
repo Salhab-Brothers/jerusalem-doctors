@@ -61,6 +61,11 @@ const EXPECTED: RegExp[] = [
   // Accepting a doctor is refused with a 400 until a reason is given; the page
   // then asks for it (e2e/ui/admin.spec.ts).
   /^console\.error Failed to load resource: .* status of 400 .*\[\/api\/admin\/doctors\/[0-9a-f-]{36}\]/,
+  // states.spec.ts: a search that fails, a code step that has expired, and a connection that drops, on purpose.
+  /^console\.error Failed to load resource: .* status of (500|502) .*\[\/api\/search[^\]]*\]/,
+  /^console\.error Failed to load resource: net::ERR_FAILED \[\/api\/login\/start\]/,
+  /^(http 400 POST |console\.error Failed to load resource: .* status of 400 .*\[)\/api\/login\/verify/,
+  /^console\.error TypeError: (Failed to fetch|Load failed)/,
   // Next aborts in-flight prefetches when a test navigates on.
   /^requestfailed GET \S+[?&]_rsc=\S+ net::ERR_ABORTED/,
   // The same abort as WebKit (the phone project) reports it: a page error, not a failed request.

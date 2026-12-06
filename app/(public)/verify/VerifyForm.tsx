@@ -12,7 +12,7 @@ import {
   clearHandoff,
   getHandoff,
 } from "@/lib/client/verify_handoff";
-import { apiErrorMessage } from "@/lib/client/apiError";
+import { apiErrorMessage, NETWORK_ERROR } from "@/lib/client/apiError";
 import { SupportContact } from "@/components/SupportContact";
 import { toAsciiDigits } from "@/lib/normalize/digits";
 import { OTP_LENGTH, RESEND_AFTER_SECONDS, validityText } from "@/lib/otp/expiry";
@@ -22,6 +22,7 @@ import {
 } from "@/components/TurnstileWidget";
 
 const TURNSTILE_WAIT_MS = 15_000;
+const SESSION_EXPIRED = "انتهت صلاحية الجلسة. الرجاء البدء من جديد.";
 const HELP_OPENS_AFTER_MS = 25_000;
 const noop = () => {};
 
@@ -137,7 +138,7 @@ export function VerifyForm() {
           setError("الرمز غير صحيح أو انتهت صلاحيته. استخدم آخر رمز وصلك، أو اطلب رمزًا جديدًا.");
           clearCode();
         } else if (data?.code === "session_expired") {
-          setError("انتهت صلاحية الجلسة. الرجاء البدء من جديد.");
+          setError(SESSION_EXPIRED);
         } else if (data?.code === "account_inactive") {
           setError("الحساب غير مفعّل. تواصل مع الإدارة.");
         } else if (data?.code === "too_many_attempts") {
@@ -165,7 +166,7 @@ export function VerifyForm() {
       window.location.replace(data?.existing_account ? "/dashboard?existing=1" : "/dashboard");
     } catch (err) {
       console.error(err);
-      setError("حدث خطأ في الاتصال بالخادم.");
+      setError(NETWORK_ERROR);
       setSubmitting(false);
     }
   };
@@ -201,7 +202,7 @@ export function VerifyForm() {
         if (data?.code === "turnstile_failed") {
           setError("لم يكتمل التحقق من المتصفح. تأكد من الاتصال وأعد المحاولة.");
         } else if (data?.code === "session_expired") {
-          setError("انتهت صلاحية الجلسة. الرجاء البدء من جديد.");
+          setError(SESSION_EXPIRED);
         } else {
           setError(apiErrorMessage(data?.code, "تعذّر إرسال الرمز. حاول لاحقًا."));
         }
@@ -213,7 +214,7 @@ export function VerifyForm() {
       setNotice("أرسلنا رمزًا جديدًا. استخدم آخر رمز وصلك فقط؛ الرمز السابق لم يعد يعمل.");
     } catch (err) {
       console.error(err);
-      setError("حدث خطأ في الاتصال بالخادم.");
+      setError(NETWORK_ERROR);
     } finally {
       setResending(false);
     }
@@ -265,6 +266,14 @@ export function VerifyForm() {
       {error && (
         <p role="alert" className="rounded border border-danger-line bg-danger-bg p-3 text-sm text-danger">
           {error}
+          {error === SESSION_EXPIRED && (
+            <>
+              {" "}
+              <a href={mode === "signup" ? "/signup" : "/login"} className="font-semibold underline">
+                ابدأ من جديد
+              </a>
+            </>
+          )}
         </p>
       )}
 

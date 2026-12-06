@@ -1,8 +1,8 @@
 "use client";
 
-import { apiErrorMessage } from "@/lib/client/apiError";
+import { apiErrorMessage, NETWORK_ERROR } from "@/lib/client/apiError";
 import { useRouter } from "next/navigation";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   TurnstileWidget,
   type TurnstileHandle,
@@ -26,6 +26,13 @@ export function LoginForm() {
   const router = useRouter();
   const [phone, setPhone] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  // The browser check can take up to TURNSTILE_WAIT_MS: say so, rather than spin without a word.
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    if (!submitting) return;
+    const timer = setTimeout(() => setSlow(true), 4000);
+    return () => clearTimeout(timer);
+  }, [submitting]);
   const [error, setError] = useState<string | null>(null);
   const [turnstileToken, setTurnstileToken] = useState("");
   const turnstileRef = useRef<TurnstileHandle>(null);
@@ -52,6 +59,7 @@ export function LoginForm() {
       return;
     }
 
+    setSlow(false);
     setSubmitting(true);
     // The invisible check can still be running when the doctor taps (slow
     // mobile data, or right after a reset), and an empty token is a 403.
@@ -109,7 +117,7 @@ export function LoginForm() {
       router.push("/verify?mode=login");
     } catch (err) {
       console.error(err);
-      setError("حدث خطأ في الاتصال بالخادم.");
+      setError(NETWORK_ERROR);
       setSubmitting(false);
     }
   };
@@ -142,6 +150,11 @@ export function LoginForm() {
       {error && (
         <p role="alert" className="rounded border border-danger-line bg-danger-bg p-3 text-sm text-danger">
           {error}
+        </p>
+      )}
+      {slow && submitting && !error && (
+        <p role="status" className="rounded border border-info-line bg-info-bg p-3 text-sm text-info">
+          التحقق من المتصفح يستغرق وقتًا أطول من المعتاد. لحظات، ثم نُرسل الرمز.
         </p>
       )}
 

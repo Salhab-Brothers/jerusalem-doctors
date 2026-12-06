@@ -2,7 +2,7 @@
 // recomputed from the other half of a name when one half changed.
 
 import { describe, expect, it } from "vitest";
-import { buildProfileUpdates, buildWorkplaceRows } from "./save";
+import { buildProfileUpdates, buildWorkplaceRows, AdminProfileFieldsSchema } from "./save";
 
 const current = { arabic_first_name: "سارة", arabic_family_name: "علي" };
 const P = (over: object) => over as Parameters<typeof buildProfileUpdates>[0];
@@ -39,4 +39,14 @@ describe("buildWorkplaceRows", () => {
     const none = buildWorkplaceRows([{ name: "أ", workplace_type: "hospital", is_primary: false }] as never);
     expect(none).toMatchObject({ error: { code: "exactly_one_primary" } });
   });
+});
+
+describe("AdminProfileFieldsSchema names (it extends the doctor's, so it covers both)", () => {
+  it.each(["arabic_first_name", "arabic_family_name", "hebrew_first_name", "hebrew_family_name"])(
+    "refuses a hidden character in %s",
+    (field) => {
+      expect(AdminProfileFieldsSchema.safeParse({ [field]: "يوسف\u202Eحداد" }).success).toBe(false);
+      expect(AdminProfileFieldsSchema.safeParse({ [field]: "يوسف حداد" }).success).toBe(true);
+    },
+  );
 });

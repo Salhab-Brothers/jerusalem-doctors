@@ -129,6 +129,13 @@ describe("POST /api/signup/start: refusals", () => {
     expect(res.status).toBe(400);
   });
 
+  it("refuses a name with a hidden character, which can make it read as someone else's", async () => {
+    for (const field of ["arabic_first_name", "arabic_family_name", "hebrew_first_name", "hebrew_family_name"]) {
+      expect(await start({ [field]: "يوسف\u202Eحداد" }), field).toMatchObject({ status: 400, body: { code: "invalid_body" } });
+    }
+    expect(s.inserts).toEqual([]);
+  });
+
   it("refuses a phone that is not a phone, and one we cannot text", async () => {
     expect(await start({ phone: "12" })).toMatchObject({ status: 400, body: { code: "invalid_phone" } });
     expect(await start({ phone: "+14155550123" })).toMatchObject({ status: 400, body: { code: expect.stringMatching(/invalid_phone|phone_unsupported/) } });

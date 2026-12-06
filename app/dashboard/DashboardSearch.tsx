@@ -1,6 +1,7 @@
 "use client";
 
 import { countOf, DOCTORS } from "@/lib/arabicCount";
+import { NETWORK_ERROR } from "@/lib/client/apiError";
 import { useEffect, useRef, useState } from "react";
 import { DoctorCard } from "@/components/DoctorCard";
 import { DoctorRow } from "@/components/DoctorRow";
@@ -67,6 +68,8 @@ export function DashboardSearch({
   const [filters, setFilters] = useState(initial.filters);
   const filtering = activeFilterCount(filters) > 0;
   // A search carried by the URL shows "searching" at once, not the idle page.
+  // Bumped by «إعادة المحاولة»: the same search, sent again.
+  const [attempt, setAttempt] = useState(0);
   const [state, setState] = useState<SearchState>(
     initial.q || initial.specialtyId || activeFilterCount(initial.filters) > 0
       ? { status: "loading" }
@@ -161,7 +164,8 @@ export function DashboardSearch({
           signal: ctrl.signal,
           headers: { Accept: "application/json" },
         });
-        const body = await res.json();
+        // A platform error (a timeout) answers with an HTML page, not JSON: that is a failed search, not a lost connection.
+        const body = await res.json().catch(() => null);
         if (!res.ok) {
           setState({
             status: "error",
@@ -182,7 +186,7 @@ export function DashboardSearch({
         if ((err as Error)?.name === "AbortError") return;
         setState({
           status: "error",
-          message: "حدث خطأ في الاتصال بالخادم.",
+          message: NETWORK_ERROR,
         });
       }
     }, DEBOUNCE_MS);
@@ -191,7 +195,7 @@ export function DashboardSearch({
       clearTimeout(timer);
       ctrl.abort();
     };
-  }, [q, specialtyId, filters, filtering]);
+  }, [q, specialtyId, filters, filtering, attempt]);
 
   // Busiest specialties first, and never a chip that leads to an empty
   // result. With no counts (a failed read) the chips stay as they were:
@@ -278,6 +282,7 @@ export function DashboardSearch({
         recent={recent}
         view={view}
         setView={setViewPersisted}
+        onRetry={() => setAttempt((a) => a + 1)}
       />
     </div>
   );
@@ -289,12 +294,14 @@ function ResultsRegion({
   recent,
   view,
   setView,
+  onRetry,
 }: {
   state: SearchState;
   featured: FeaturedDoctors;
   recent: SearchHit[];
   view: ViewMode;
   setView: (v: ViewMode) => void;
+  onRetry: () => void;
 }) {
   if (state.status === "idle") {
     const hasFeatured = featured.doctor || featured.graduates.length > 0 || recent.length > 0;
@@ -350,9 +357,12 @@ function ResultsRegion({
 
   if (state.status === "error") {
     return (
-      <p role="alert" className="rounded border border-danger-line bg-danger-bg p-4 text-center text-danger">
-        {state.message}
-      </p>
+      <div role="alert" className="flex flex-col items-center gap-3 rounded border border-danger-line bg-danger-bg p-4 text-center text-danger">
+        <p>{state.message}</p>
+        <button type="button" onClick={onRetry} className="rounded-md border border-danger-line bg-surface px-4 py-2 text-sm font-medium hover:bg-background pointer-coarse:min-h-11">
+          إعادة المحاولة
+        </button>
+      </div>
     );
   }
 

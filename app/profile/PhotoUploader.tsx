@@ -85,7 +85,7 @@ export function PhotoUploader({
         <p className="text-sm text-muted">
           JPG أو PNG أو WebP، بحد أقصى 2 ميغابايت
         </p>
-        {error && <p className="text-sm text-danger">{error}</p>}
+        {error && <p role="alert" className="text-sm text-danger">{error}</p>}
         <input
           ref={inputRef}
           type="file"

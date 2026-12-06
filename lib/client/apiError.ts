@@ -1,6 +1,9 @@
 // Arabic text for the error codes our API routes answer with. Forms show
 // this instead of the raw code (which is English and meant for logs).
 
+/** The request never got an answer: the phone is offline or the connection dropped. */
+export const NETWORK_ERROR = "تعذّر الاتصال. تحقّق من الشبكة وحاول مجددًا.";
+
 const MESSAGES: Record<string, string> = {
   not_approved: "البحث والتواصل يفتحان بعد أن تقبل الإدارة عضويتك.",
   rate_limited: "عدد كبير من المحاولات. انتظر قليلًا ثم حاول مجددًا.",
