@@ -8,7 +8,8 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { apiErrorMessage } from "@/lib/client/apiError";
 
-export function DevLoginForm({ sentForCode = false }: { sentForCode?: boolean }) {
+/** `next`: the page the visitor was sent here from, already checked (lib/safeNext.ts). */
+export function DevLoginForm({ sentForCode = false, next = null }: { sentForCode?: boolean; next?: string | null }) {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -54,7 +55,7 @@ export function DevLoginForm({ sentForCode = false }: { sentForCode?: boolean })
         body: JSON.stringify({ code }),
       });
       if (!res.ok) return setError("الرمز غير صحيح أو انتهت صلاحيته.");
-      router.push("/admin");
+      router.push(next ?? "/admin");
       router.refresh();
     } catch {
       setError("تعذّر الاتصال. تحقّق من الشبكة وحاول مجددًا.");
@@ -85,7 +86,7 @@ export function DevLoginForm({ sentForCode = false }: { sentForCode?: boolean })
         return;
       }
       // A fresh server render picks up the session cookie the route just set.
-      router.push("/dashboard");
+      router.push(next ?? "/dashboard");
       router.refresh();
     } catch {
       setError("تعذّر الاتصال. تحقّق من الشبكة وحاول مجددًا.");

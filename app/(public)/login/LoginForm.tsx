@@ -8,6 +8,7 @@ import {
   type TurnstileHandle,
 } from "@/components/TurnstileWidget";
 import {
+  SS_NEXT,
   SS_PHONE,
   SS_SESSION,
   clearHandoff,
@@ -22,7 +23,8 @@ const TURNSTILE_WAIT_MS = 15_000;
 
 const PHONE_DISALLOWED = /[^0-9+\-\s()]/g;
 
-export function LoginForm() {
+/** `next`: the page the visitor was sent here from, already checked (lib/safeNext.ts). */
+export function LoginForm({ next = null }: { next?: string | null }) {
   const router = useRouter();
   const [phone, setPhone] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -113,6 +115,9 @@ export function LoginForm() {
       // Hand the phone to /verify off-URL, keeps PII out of browser history,
       // server logs, and Referer headers.
       setHandoff(SS_PHONE, phone);
+      // Set or cleared on every sign-in, so a destination from an earlier visit never lingers.
+      if (next) setHandoff(SS_NEXT, next);
+      else clearHandoff(SS_NEXT);
       clearHandoff(SS_SESSION);
       router.push("/verify?mode=login");
     } catch (err) {

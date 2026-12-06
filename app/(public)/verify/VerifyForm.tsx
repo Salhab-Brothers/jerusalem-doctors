@@ -7,12 +7,14 @@ import { useEffect, useRef, useState } from "react";
 type Mode = "signup" | "login";
 
 import {
+  SS_NEXT,
   SS_PHONE,
   SS_SESSION,
   clearHandoff,
   getHandoff,
 } from "@/lib/client/verify_handoff";
 import { apiErrorMessage, NETWORK_ERROR } from "@/lib/client/apiError";
+import { safeNext } from "@/lib/safeNext";
 import { SupportContact } from "@/components/SupportContact";
 import { toAsciiDigits } from "@/lib/normalize/digits";
 import { OTP_LENGTH, RESEND_AFTER_SECONDS, validityText } from "@/lib/otp/expiry";
@@ -131,7 +133,8 @@ export function VerifyForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
       });
-      const data = await res.json();
+      // Parse defensively: a platform error page is HTML, and is not a lost connection.
+      const data = await res.json().catch(() => null);
       if (!res.ok) {
         if (data?.code === "invalid_otp") {
           // Supabase answers the same for a wrong code and an expired one.
@@ -163,7 +166,10 @@ export function VerifyForm() {
       clearHandoff(SS_SESSION);
       // A signup whose phone already had an account signed its owner in
       // instead; the dashboard says so.
-      window.location.replace(data?.existing_account ? "/dashboard?existing=1" : "/dashboard");
+      // A sign-in sent here from another page goes back to it; a new signup starts at the dashboard.
+      const back = mode === "login" ? safeNext(getHandoff(SS_NEXT)) : null;
+      clearHandoff(SS_NEXT);
+      window.location.replace(data?.existing_account ? "/dashboard?existing=1" : (back ?? "/dashboard"));
     } catch (err) {
       console.error(err);
       setError(NETWORK_ERROR);

@@ -1,3 +1,4 @@
+import { safeNext } from "@/lib/safeNext";
 import Link from "next/link";
 import { LoginForm } from "./LoginForm";
 import { isPhoneAuthDisabled } from "@/lib/auth/session";
@@ -16,6 +17,7 @@ export default async function LoginPage({
   searchParams: Promise<{ status?: string; next?: string }>;
 }) {
   const { status, next } = await searchParams;
+  const back = safeNext(next);
   const notice = STATUS_NOTICE[status ?? ""];
   return (
     <main className="mx-auto max-w-md px-6 py-16">
@@ -36,15 +38,15 @@ export default async function LoginPage({
       {/* Sent here from another page (a link, or a session that ran out): say why. */}
       {!notice && next && (
         <p role="status" className="mb-4 rounded border border-info-line bg-info-bg p-4 text-sm text-info">
-          هذه الصفحة تحتاج إلى تسجيل الدخول. أدخل رقم هاتفك للمتابعة.
+          {back ? "هذه الصفحة تحتاج إلى تسجيل الدخول. بعد الدخول نعيدك إليها." : "هذه الصفحة تحتاج إلى تسجيل الدخول. أدخل رقم هاتفك للمتابعة."}
         </p>
       )}
-      <LoginForm />
+      <LoginForm next={back} />
       <SupportContact />
       {/* The installed app has no address bar, so an admin could not reach /login/dev. It
           is no secret (a password, a second factor and a rate limit guard it); it is not promoted. */}
       <p className="mt-6 text-center text-sm text-foreground/70">
-        <Link href="/login/dev" className="underline">
+        <Link href={back ? `/login/dev?next=${encodeURIComponent(back)}` : "/login/dev"} className="underline">
           دخول المشرفين بالبريد وكلمة المرور
         </Link>
       </p>

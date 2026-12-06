@@ -1,6 +1,6 @@
 "use client";
 
-import { apiErrorMessage, fieldErrorMessage } from "@/lib/client/apiError";
+import { apiErrorMessage, fieldErrorMessage, NETWORK_ERROR } from "@/lib/client/apiError";
 import { useRouter } from "next/navigation";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { Field, RequiredMark, RetiredCheckbox, SeekingWorkCheckbox } from "@/components/FormField";
@@ -160,7 +160,10 @@ export function SignupForm({
             hebrew_family_name: form.hebrew_family_name,
             turnstile_token: freshToken,
           }),
-        }).then((r) => r.json());
+        })
+          .then((r) => r.json())
+          // A platform error page or a dropped connection: the server checks again in /start.
+          .catch(() => null);
 
         if (lic?.status === "name_mismatch" && !overrideMismatch) {
           // The registry's spelling is not sent for a name that does not match.
@@ -211,7 +214,7 @@ export function SignupForm({
       router.push("/verify?mode=signup");
     } catch (err) {
       console.error(err);
-      setError("حدث خطأ أثناء الاتصال بالخادم.");
+      setError(NETWORK_ERROR);
       setSubmitting(false);
     }
   };

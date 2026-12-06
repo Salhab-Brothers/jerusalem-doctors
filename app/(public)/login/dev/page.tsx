@@ -12,6 +12,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DevLoginForm } from "./DevLoginForm";
 import { devLoginEnabled } from "@/lib/auth/devLogin";
+import { safeNext } from "@/lib/safeNext";
 
 export const dynamic = "force-dynamic";
 
@@ -20,8 +21,9 @@ export const metadata = {
   robots: { index: false, follow: false },
 };
 
-export default async function DevLoginPage({ searchParams }: { searchParams: Promise<{ code?: string }> }) {
+export default async function DevLoginPage({ searchParams }: { searchParams: Promise<{ code?: string; next?: string }> }) {
   if (!devLoginEnabled()) notFound();
+  const params = await searchParams;
 
   return (
     <main className="mx-auto flex w-full max-w-sm flex-col gap-5 px-4 py-12">
@@ -36,7 +38,7 @@ export default async function DevLoginPage({ searchParams }: { searchParams: Pro
         </p>
       </header>
 
-      <DevLoginForm sentForCode={(await searchParams).code === "1"} />
+      <DevLoginForm sentForCode={params.code === "1"} next={safeNext(params.next)} />
 
       <p className="text-xs text-muted">يُسجَّل كل دخول من هنا في سجل النشاط.</p>
     </main>
