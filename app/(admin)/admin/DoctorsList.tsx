@@ -121,7 +121,7 @@ export function DoctorsList({
                 }
               >
                 {f.label}
-                <span className={"tabular-nums " + (waiting ? "font-semibold" : "text-xs opacity-70")}>{n}</span>
+                <span className={"tabular-nums " + (waiting ? "font-semibold" : "text-sm")}>{n}</span>
               </Link>
             );
           })}

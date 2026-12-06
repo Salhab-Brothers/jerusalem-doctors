@@ -140,6 +140,7 @@ export default async function AdminAuditPage({
                   {doctor && doctor !== "حساب محذوف" && (
                     <Link
                       href={`/admin?doctor=${r.target_doctor_id}`}
+                      aria-label={`فتح الطبيب في قائمة الأطباء: ${doctor}`}
                       className="self-start rounded-md border border-line px-3 py-1.5 hover:bg-foreground/5 pointer-coarse:py-3"
                     >
                       فتح الطبيب في قائمة الأطباء

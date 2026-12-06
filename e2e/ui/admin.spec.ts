@@ -153,7 +153,7 @@ test.describe("identity review of an accepted doctor", () => {
     await expect(page.getByText("قديم المراجعة")).toBeVisible();
     await expect(page.getByText("لم تُراجَع هويته").first()).toBeVisible();
 
-    await page.getByRole("button", { name: "قديم المراجعة" }).click();
+    await page.getByRole("button", { name: "د. قديم المراجعة", exact: true }).click();
     await page.getByRole("button", { name: "مراجعة الهوية" }).click();
     // Either a method or a note is enough, like accepting.
     await page.getByRole("button", { name: "تمت مراجعة الهوية" }).click();

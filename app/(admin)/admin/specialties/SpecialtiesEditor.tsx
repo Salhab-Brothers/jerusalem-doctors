@@ -83,6 +83,7 @@ export function SpecialtiesEditor({ rows }: { rows: Row[] }) {
                     type="button"
                     disabled={pending}
                     onClick={() => update(r.id, { is_active: !r.is_active })}
+                    aria-label={`${r.is_active ? "نشط" : "معطّل"}: ${r.name_ar}`}
                     className={
                       "rounded border px-2.5 py-1 text-sm " +
                       (r.is_active

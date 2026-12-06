@@ -129,6 +129,7 @@ export function DoctorListRow({
             type="button"
             disabled={busy}
             onClick={onOpen}
+            aria-label={`مراجعة وقبول: ${name}`}
             className="rounded-md border border-success-line bg-success-bg px-3 py-1.5 text-sm text-success hover:opacity-90 disabled:opacity-50 pointer-coarse:py-3"
           >
             مراجعة وقبول
@@ -139,6 +140,7 @@ export function DoctorListRow({
             <button
               type="button"
               onClick={onOpen}
+              aria-label={`التفاصيل: ${name}`}
               className="rounded-md border border-line px-3 py-1.5 text-sm hover:bg-foreground/5 pointer-coarse:py-3"
             >
               التفاصيل
