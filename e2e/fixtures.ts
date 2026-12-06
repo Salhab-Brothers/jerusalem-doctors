@@ -7,7 +7,7 @@
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { test as base, expect } from "@playwright/test";
+import { test as base, expect, type Page, type Response } from "@playwright/test";
 
 export interface Issue {
   kind: "console.error" | "console.warning" | "pageerror" | "requestfailed" | "http";
@@ -72,7 +72,30 @@ const EXPECTED: RegExp[] = [
 
 export const isExpected = (i: Issue) => EXPECTED.some((re) => re.test(`${i.kind} ${i.text}`));
 
-export const test = base.extend<{ diagnostics: Issue[] }>({
+/** React streams a page that has a loading.tsx as a hidden holder (`<div hidden id="S:0">`)
+ *  plus the content moved out of it. In WebKit the holder is removed a few hundred
+ *  milliseconds after `load`, and until then the page's content is in the DOM twice (once
+ *  hidden): a strict locator such as getByPlaceholder then sees two matches. People never
+ *  see it; a test that acts the instant goto returns does. */
+async function streamSettled(page: Page) {
+  await page.waitForFunction(() => !document.querySelector('[id^="S:"]'), undefined, { timeout: 5000 }).catch(() => {});
+}
+
+export const test = base.extend<{ diagnostics: Issue[]; streamSettled: void }>({
+  streamSettled: [
+    async ({ page }, use) => {
+      for (const method of ["goto", "reload"] as const) {
+        const original = page[method].bind(page) as (...args: unknown[]) => Promise<Response | null>;
+        (page as unknown as Record<string, unknown>)[method] = async (...args: unknown[]) => {
+          const response = await original(...args);
+          await streamSettled(page);
+          return response;
+        };
+      }
+      await use();
+    },
+    { auto: true },
+  ],
   diagnostics: [
     async ({ page }, use, testInfo) => {
       const issues: Issue[] = [];
