@@ -17,6 +17,13 @@ type SearchState =
   | { status: "ready"; results: SearchHit[]; q: string; truncated: boolean }
   | { status: "error"; message: string };
 
+/** What a screen reader says when the results change; the list swaps whole blocks, which it would not notice. */
+export function searchAnnouncement(state: SearchState): string {
+  if (state.status === "loading") return "جارٍ البحث…";
+  if (state.status !== "ready") return "";
+  return state.results.length === 0 ? "لا توجد نتائج مطابقة لبحثك." : `عدد النتائج: ${state.results.length}`;
+}
+
 type ViewMode = "cards" | "rows";
 
 const DEBOUNCE_MS = 250;
@@ -205,6 +212,8 @@ export function DashboardSearch({
     .filter((s) => s.parent_id === null && (!hasCounts || (domainCounts[s.id] ?? 0) > 0))
     .sort((a, b) => (domainCounts[b.id] ?? 0) - (domainCounts[a.id] ?? 0));
 
+  const shown: SearchState = !q.trim() && !specialtyId && !filtering ? { status: "idle" } : state;
+
   return (
     <div className="flex flex-col gap-5">
       <div className="flex flex-col gap-3">
@@ -276,8 +285,11 @@ export function DashboardSearch({
         </span>
       </p>
 
+      <p role="status" className="sr-only">
+        {searchAnnouncement(shown)}
+      </p>
       <ResultsRegion
-        state={!q.trim() && !specialtyId && !filtering ? { status: "idle" } : state}
+        state={shown}
         featured={featured}
         recent={recent}
         view={view}
