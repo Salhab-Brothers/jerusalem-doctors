@@ -122,6 +122,15 @@ test.describe("a doctor", () => {
     await expect(alerts(page)).toHaveCount(0);
   });
 
+  test("a search says aloud how many it found, or that it found none, and the footer links are named", async ({ page }) => {
+    await page.goto("/dashboard?q=%D9%84%D9%8A%D9%84%D9%89");
+    const said = page.locator('p.sr-only[role="status"]');
+    await expect(said).toHaveText("عدد النتائج: 1");
+    await page.goto("/dashboard?q=zzzzqqqq");
+    await expect(said).toHaveText("لا توجد نتائج مطابقة لبحثك.");
+    await expect(page.getByRole("navigation", { name: "روابط الموقع" })).toBeVisible();
+  });
+
   test("a platform error page instead of JSON is a failed search, not a lost connection", async ({ page }) => {
     await page.route("**/api/search?*", (r) => r.fulfill({ status: 502, contentType: "text/html", body: "<html>Bad gateway</html>" }));
     await page.goto("/dashboard?q=%D9%84%D9%8A%D9%84%D9%89");
