@@ -18,7 +18,7 @@ test("a doctor edits their bio and it stays saved @phone", async ({ page }) => {
   await page.goto("/profile");
   // The bio sits in the specialty section, behind its edit button.
   await page.locator("section").filter({ has: page.getByRole("heading", { name: "التخصص", exact: true }) }).getByRole("button", { name: "تعديل" }).click();
-  const bio = page.getByPlaceholder(/اختياري: خبرة/);
+  const bio = page.getByLabel("نبذة عني");
   await bio.fill("أخصائي قلب، أستقبل التحويلات من الزملاء.");
   await page.getByRole("button", { name: "حفظ التعديلات" }).click();
   await expect(page.getByText("تم حفظ التعديلات.")).toBeVisible();

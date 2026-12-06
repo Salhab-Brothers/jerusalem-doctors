@@ -118,6 +118,7 @@ export function LicenseSection({
         {form.has_secondary_license && (
           <input
             id="secondary_license_number"
+            aria-label="رقم الترخيص الإضافي"
             required
             dir="ltr"
             className="input mt-2"

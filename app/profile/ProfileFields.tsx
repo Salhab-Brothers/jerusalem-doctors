@@ -1,6 +1,6 @@
 // Layout pieces the profile form's sections share.
 
-import { useState } from "react";
+import { useId, useState } from "react";
 
 export function Section({
   title,
@@ -51,9 +51,9 @@ export function Locked({
 }) {
   return (
     <div>
-      <label className="mb-1 block text-sm font-medium text-foreground/65">
+      <span className="mb-1 block text-sm font-medium text-foreground/65">
         {label}
-      </label>
+      </span>
       <div className="rounded-md border border-dashed border-foreground/20 bg-foreground/5 px-3 py-2 text-foreground/80">
         {children}
       </div>
@@ -75,11 +75,15 @@ export function LockableField({
   dir?: "ltr" | "rtl" | "auto";
 }) {
   const [editing, setEditing] = useState(false);
+  const id = useId();
   return (
     <div>
-      <label className="mb-1.5 block text-base font-medium">{label}</label>
+      <label htmlFor={editing ? id : undefined} className="mb-1.5 block text-base font-medium">
+        {label}
+      </label>
       {editing ? (
         <input
+          id={id}
           type={type}
           dir={dir}
           required
@@ -101,6 +105,7 @@ export function LockableField({
           <button
             type="button"
             onClick={() => setEditing(true)}
+            aria-label={`تعديل ${label}`}
             className="rounded-md border border-foreground/20 px-3 text-sm hover:bg-foreground/5"
           >
             تعديل

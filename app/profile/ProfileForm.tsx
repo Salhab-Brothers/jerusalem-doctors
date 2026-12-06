@@ -322,14 +322,13 @@ export function ProfileForm({
                 />
               </Field>
             )}
-            <Field label="نبذة عني">
+            <Field label="نبذة عني" hint="اختياري: خبرة، اهتمامات مهنية، أو أي شيء تريد زملاءك أن يعرفوه">
               <textarea
                 className="input"
                 rows={3}
                 maxLength={500}
                 value={bio}
                 onChange={(e) => setBio(e.target.value)}
-                placeholder="اختياري: خبرة، اهتمامات مهنية، أو أي شيء تريد زملاءك أن يعرفوه"
               />
             </Field>
           </>
