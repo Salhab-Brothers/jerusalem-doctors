@@ -4,6 +4,7 @@
 // the doctor sees what is left before pressing it instead of after. Each
 // item jumps to its field.
 
+import { scrollBehavior } from "@/lib/client/motion";
 import type { MissingField } from "@/lib/signup/missingFields";
 
 export function MissingFieldsNotice({ missing }: { missing: readonly MissingField[] }) {
@@ -11,7 +12,7 @@ export function MissingFieldsNotice({ missing }: { missing: readonly MissingFiel
 
   const focus = (key: string) => {
     const el = document.getElementById(key);
-    el?.scrollIntoView({ behavior: "smooth", block: "center" });
+    el?.scrollIntoView({ behavior: scrollBehavior(), block: "center" });
     el?.focus({ preventScroll: true });
   };
 

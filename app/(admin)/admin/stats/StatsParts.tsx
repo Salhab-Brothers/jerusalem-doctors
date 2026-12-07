@@ -22,7 +22,7 @@ export function BarList({
     <ul className="flex flex-col gap-2">
       {items.map((it) => (
         <li key={it.name} className="grid grid-cols-[minmax(0,10rem)_1fr_auto] items-center gap-3 text-sm">
-          <span className="truncate" title={it.name}>
+          <span className="[overflow-wrap:anywhere]">
             {it.name}
           </span>
           <span className="h-2.5 overflow-hidden rounded-full bg-foreground/10">
