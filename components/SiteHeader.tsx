@@ -34,8 +34,8 @@ export async function SiteHeader() {
     "inline-flex items-center rounded-md border border-line px-2.5 py-1.5 text-sm hover:bg-foreground/5 sm:px-3 pointer-coarse:min-h-11";
   return (
     <header className="border-b border-line bg-surface">
-      <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-2.5 sm:px-6">
-        <Link href="/" className="flex min-w-0 items-center gap-2 hover:opacity-90 sm:gap-3">
+      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-2 gap-y-2 px-4 py-2.5 sm:px-6">
+        <Link href="/" className="flex min-w-0 flex-1 basis-0 items-center gap-2 hover:opacity-90 sm:gap-3">
           {/* The logo is a JPEG on white, so it sits on a deliberate white
               badge rather than as a white square on the dark theme. */}
           <span className="shrink-0 rounded-lg bg-white p-1 shadow-sm ring-1 ring-line">
@@ -54,7 +54,8 @@ export async function SiteHeader() {
           <span className="text-base font-semibold leading-tight text-balance max-[359px]:text-sm sm:text-lg">{SITE_NAME_AR}</span>
         </Link>
 
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+        {/* When the text is so large that they cannot fit beside the name, they drop to their own row (and wrap among themselves). */}
+        <div className="flex max-w-full shrink-0 flex-wrap items-center justify-end gap-1.5 sm:gap-2">
           <ThemeToggle className="inline-flex items-center justify-center rounded-md px-2 py-1.5 text-sm text-muted hover:bg-foreground/5 hover:text-foreground pointer-coarse:min-h-11" />
           {doctor ? (
             <AccountMenu

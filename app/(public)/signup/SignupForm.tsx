@@ -1,5 +1,6 @@
 "use client";
 
+import { scrollBehavior } from "@/lib/client/motion";
 import { apiErrorMessage, fieldErrorMessage, NETWORK_ERROR } from "@/lib/client/apiError";
 import { useRouter } from "next/navigation";
 import { useCallback, useMemo, useRef, useState } from "react";
@@ -62,7 +63,7 @@ export function SignupForm({
   const [step, setStep] = useState(0);
   const goTo = (n: number) => {
     setStep(n);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: scrollBehavior() });
   };
   /** Field errors from the server, shown on the step that holds them. */
   const showFieldErrors = (fields: Record<string, string>) => {

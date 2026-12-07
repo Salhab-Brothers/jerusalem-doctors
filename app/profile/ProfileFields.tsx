@@ -97,7 +97,7 @@ export function LockableField({
       ) : (
         <div className="flex items-stretch gap-2">
           <div
-            className="flex flex-1 items-center rounded-md border border-foreground/15 bg-foreground/5 px-3 py-2.5 text-foreground/85"
+            className="flex min-w-0 flex-1 items-center rounded-md border border-foreground/15 bg-foreground/5 px-3 py-2.5 text-foreground/85 [overflow-wrap:anywhere]"
             dir={dir}
           >
             {value || (

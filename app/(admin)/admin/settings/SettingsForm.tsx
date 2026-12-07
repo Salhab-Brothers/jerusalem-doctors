@@ -86,7 +86,7 @@ export function SettingsForm({ initial, text }: { initial: SiteSettings; text: R
         const id = `setting-${key}`;
         return (
           <section key={key} aria-labelledby={id} className="flex flex-col gap-3 rounded-lg border border-line bg-surface p-4 sm:p-5">
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 id={id} className="text-lg font-bold">
                 {t.title}
               </h2>

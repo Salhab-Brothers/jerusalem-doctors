@@ -72,7 +72,7 @@ export function DoctorListRow({
           >
             {staff ? name : `د. ${name}`}
           </button>
-          <p className="truncate text-xs text-muted">
+          <p className="text-xs text-muted [overflow-wrap:anywhere]">
             {staff === "ci" ? (
               "يسجّل به فحص الإنتاج الآلي الدخول، بلا كلمة مرور"
             ) : staff === "staff" ? (

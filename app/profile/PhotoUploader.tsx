@@ -71,9 +71,9 @@ export function PhotoUploader({
   };
 
   return (
-    <div className="flex items-center gap-4">
+    <div className="flex flex-wrap items-center gap-4">
       <Avatar url={url} fallback={fallback} size="xl" />
-      <div className="flex flex-col gap-2">
+      <div className="flex min-w-0 basis-40 flex-1 flex-col gap-2">
         <button
           type="button"
           onClick={pick}
