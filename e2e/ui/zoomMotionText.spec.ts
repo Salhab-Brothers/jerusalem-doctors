@@ -4,7 +4,7 @@
 import type { Page } from "@playwright/test";
 import { expect, test } from "../fixtures";
 import { stateFile } from "../helpers";
-import { createDoctor } from "../seed";
+import { createDoctor, serviceClient } from "../seed";
 
 /** How far content reaches past either screen edge, ignoring boxes that scroll or clip on purpose
  *  (the admin tab bar scrolls sideways; body hides overflow, so the page's own scroll width is no guide). */
@@ -47,11 +47,30 @@ test.describe("a doctor with doubled text", () => {
   });
 });
 
+test.describe("a doctor with doubled text, revealing a number", () => {
+  test.use({ storageState: stateFile("doctor"), viewport: { width: 375, height: 800 } });
+
+  test("a revealed phone number wraps inside the card instead of running off @phone", async ({ page }) => {
+    const long = await createDoctor({ first: "ليلى", family: "اختبارالرقمالطويل" });
+    try {
+      // An international number with no spaces, as some doctors type it.
+      await serviceClient().from("doctors").update({ phone_display: "+972528394472" }).eq("id", long.id);
+      await page.goto("/dashboard?q=" + encodeURIComponent("اختبارالرقمالطويل"));
+      await page.getByRole("button", { name: /إظهار الهاتف والبريد/ }).first().click();
+      await expect(page.getByRole("link", { name: "+972528394472" })).toBeVisible();
+      await doubleText(page);
+      expect(await sideways(page)).toBeLessThanOrEqual(1);
+    } finally {
+      await long.remove();
+    }
+  });
+});
+
 test.describe("an admin with doubled text", () => {
   test.use({ storageState: stateFile("admin"), viewport: { width: 375, height: 800 } });
 
   test("the admin pages fit, and a row's phone and specialty line wraps rather than being cut @phone", async ({ page }) => {
-    for (const path of ["/admin", "/admin/settings", "/admin/stats"]) {
+    for (const path of ["/admin", "/admin/settings", "/admin/stats", "/admin/audit", "/admin/specialties"]) {
       await page.goto(path);
       await doubleText(page);
       expect(await sideways(page), path).toBeLessThanOrEqual(1);

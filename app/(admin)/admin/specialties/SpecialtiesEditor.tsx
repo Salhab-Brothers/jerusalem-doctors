@@ -141,7 +141,7 @@ function NewSpecialtyRow() {
         placeholder="بالعربية"
         value={nameAr}
         onChange={(e) => setNameAr(e.target.value)}
-        className="rounded border border-line bg-transparent px-2 py-1 text-sm"
+        className="max-w-full min-w-0 rounded border border-line bg-transparent px-2 py-1 text-sm"
         required
       />
       <input
@@ -150,7 +150,7 @@ function NewSpecialtyRow() {
         dir="auto"
         value={nameHe}
         onChange={(e) => setNameHe(e.target.value)}
-        className="rounded border border-line bg-transparent px-2 py-1 text-sm"
+        className="max-w-full min-w-0 rounded border border-line bg-transparent px-2 py-1 text-sm"
       />
       <input
         aria-label="التخصص الجديد بالإنجليزية"
@@ -158,7 +158,7 @@ function NewSpecialtyRow() {
         dir="ltr"
         value={nameEn}
         onChange={(e) => setNameEn(e.target.value)}
-        className="rounded border border-line bg-transparent px-2 py-1 text-sm"
+        className="max-w-full min-w-0 rounded border border-line bg-transparent px-2 py-1 text-sm"
       />
       <button
         type="submit"

@@ -197,14 +197,14 @@ export default async function AdminAuditPage({
 
 /** A plain GET form: the filters live in the URL, and no script is needed. */
 function AuditFilters({ params }: { params: AuditParams }) {
-  const box = "rounded-md border border-line bg-surface px-3 py-2 text-base";
+  const box = "max-w-full min-w-0 rounded-md border border-line bg-surface px-3 py-2 text-base";
   return (
     <form
       action="/admin/audit"
       aria-label="تصفية السجل"
       className="flex flex-wrap items-end gap-3 rounded-lg border border-line bg-surface p-3 text-sm"
     >
-      <label className="flex flex-col gap-1">
+      <label className="flex min-w-0 max-w-full flex-col gap-1">
         <span className="text-muted">الحدث</span>
         <select name="action" defaultValue={params.action} className={box}>
           <option value="">كل الأحداث</option>
@@ -225,11 +225,11 @@ function AuditFilters({ params }: { params: AuditParams }) {
           className={box}
         />
       </label>
-      <label className="flex flex-col gap-1">
+      <label className="flex min-w-0 max-w-full flex-col gap-1">
         <span className="text-muted">من</span>
         <input type="date" name="from" defaultValue={params.from} className={box} />
       </label>
-      <label className="flex flex-col gap-1">
+      <label className="flex min-w-0 max-w-full flex-col gap-1">
         <span className="text-muted">إلى</span>
         <input type="date" name="to" defaultValue={params.to} className={box} />
       </label>
