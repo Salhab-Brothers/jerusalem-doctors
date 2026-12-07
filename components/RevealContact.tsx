@@ -79,8 +79,8 @@ export function RevealContact({ doctor, compact = false }: { doctor: Doctor; com
         <dl className="flex flex-col gap-1 text-sm">
           {contact.phone_display && (
             <div className="flex items-baseline gap-2">
-              <dt className="text-foreground/65">الهاتف:</dt>
-              <dd dir="ltr">
+              <dt className="shrink-0 text-foreground/65">الهاتف:</dt>
+              <dd dir="ltr" className="min-w-0 [overflow-wrap:anywhere]">
                 <a href={clinicTelHref(contact.phone_display) ?? undefined} className="hover:underline">
                   {contact.phone_display}
                 </a>

@@ -1,5 +1,6 @@
 "use client";
 
+import { chipsToggleLabel } from "@/lib/chipsToggleLabel";
 import { countOf, DOCTORS } from "@/lib/arabicCount";
 import { NETWORK_ERROR } from "@/lib/client/apiError";
 import { useEffect, useRef, useState } from "react";
@@ -264,7 +265,7 @@ export function DashboardSearch({
                   onClick={() => setAllChips((v) => !v)}
                   className="rounded-full border border-dashed border-line bg-surface px-3 py-1.5 text-sm text-muted pointer-coarse:min-h-11 hover:border-foreground/40 hover:text-foreground"
                   aria-expanded={allChips}
-                  aria-label={allChips ? "عرض تخصصات أقل" : "عرض كل التخصصات"}
+                  aria-label={chipsToggleLabel(allChips, domains.length - CHIPS_COLLAPSED)}
                 >
                   {allChips ? "أقل" : `+${domains.length - CHIPS_COLLAPSED}`}
                 </button>
