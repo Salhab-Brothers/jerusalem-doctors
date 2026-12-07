@@ -88,9 +88,14 @@ export function DoctorPanel({
   }, [title]);
 
   // Focus starts on the heading so a keyboard or screen-reader user lands
-  // inside the panel rather than back at the top of the list.
+  // inside the panel rather than back at the top of the list, and goes back to
+  // the button that opened it when the panel closes.
   useEffect(() => {
+    const opener = document.activeElement;
     heading.current?.focus();
+    return () => {
+      if (opener instanceof HTMLElement && opener !== document.body && opener.isConnected) opener.focus();
+    };
   }, []);
 
   return (

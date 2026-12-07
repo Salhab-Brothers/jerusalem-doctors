@@ -86,6 +86,8 @@ test.describe("an admin", () => {
     await page.keyboard.press("Escape");
     await expect(panel).toBeHidden();
     await expect(page).not.toHaveURL(/doctor=/);
+    // Focus goes back to the button that opened it, not to the top of the page.
+    await expect(open).toBeFocused();
   });
 
   test("repeated buttons on the admin lists say which row they act on", async ({ page }) => {
