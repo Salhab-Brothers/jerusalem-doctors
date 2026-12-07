@@ -22,7 +22,7 @@
     "db:types": "npx -y supabase@2.121.0 gen types typescript --local > lib/db/database.types.ts"
   },
   "dependencies": {
-    "@sentry/nextjs": "^11.16.0",
+    "@sentry/nextjs": "^11.19.0",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.119.2",
     "@upstash/ratelimit": "^2.0.8",
@@ -36,17 +36,17 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.14.0",
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.1",
     "@stryker-mutator/core": "10.1.1",
     "@stryker-mutator/typescript-checker": "10.1.1",
     "@stryker-mutator/vitest-runner": "10.1.1",
     "@tailwindcss/postcss": "^4",
-    "@types/node": "^22.20.5",
+    "@types/node": "^22.20.7",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/web-push": "^3.6.4",
-    "@vitest/coverage-v8": "^5.1.1",
+    "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "tailwindcss": "^4",
